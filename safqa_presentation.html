@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>عرض تقديمي - منصة صفقة (Safqa)</title>
+  <link rel="stylesheet" href="safqa_presentation.css">
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide cover-slide">
+  <div>
+    <div class="cover-badge">⚡ مشروع التخرج والأنظمة السحابية الموزعة</div>
+    <div class="cover-title">منصة <span>صفقة (Safqa)</span></div>
+    <div class="cover-desc">
+      المنصة الرقمية المتكاملة لإدارة المزادات التفاعلية اللحظية بأعلى معايير الأمان المالي وسرعة المزايدة في أجزاء من الثانية.
+    </div>
+    <div class="cover-tags">
+      <div class="cover-tag-item">☕ Spring Boot 3.4</div>
+      <div class="cover-tag-item">⚛️ React 18 + Vite</div>
+      <div class="cover-tag-item">⚡ WebSockets / STOMP</div>
+      <div class="cover-tag-item">🔒 Redisson Distributed Locks</div>
+      <div class="cover-tag-item">🐘 PostgreSQL + Flyway</div>
+    </div>
+  </div>
+  <div class="cover-footer-note">
+    إشراف وتنفيذ: فريق مشروع صفقة &bull; 2026
+  </div>
+</div>
+
+<!-- SLIDE 2: THE PROBLEM & SOLUTION -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">01 / الرؤية والأهداف</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      المشكلة والحل (The Problem &amp; Solution)
+    </div>
+    <div class="slide-subtitle">كيف تعالج منصة "صفقة" أكبر عيوب المزادات الإلكترونية التقليدية؟</div>
+
+    <div class="grid-2">
+      <div class="card card-problem">
+        <span class="badge badge-red">❌ التحديات في السوق التقليدي</span>
+        <div class="card-title">المزايدات الوهمية وقنص الثواني</div>
+        <p class="card-p">
+          &bull; <strong>عدم الجدية:</strong> يزايد أشخاص لرفع الأسعار دون نية شراء حقيقية.<br>
+          &bull; <strong>قنص اللحظة الأخيرة (Sniping):</strong> خسارة المشتري الحقيقي في آخر أجزاء من الثانية دون إعطائه فرصة رد.<br>
+          &bull; <strong>تضارب العمليات المتزامنة (Race Conditions):</strong> حدوث مشاكل في قاعدة البيانات عند ضغط آلاف المستخدمين معاً.<br>
+          &bull; <strong>الحاجة لتحديث الصفحة (Refresh):</strong> بطء متابعة المزاد وانقطاع التجربة.
+        </p>
+      </div>
+
+      <div class="card card-solution">
+        <span class="badge badge-green">✅ الحلول البرمجية في صفقة</span>
+        <div class="card-title">بيئة مزايدة عادلة وفورية 100%</div>
+        <p class="card-p">
+          &bull; <strong>حجز التأمين الإجباري (Escrow):</strong> لا يمكن المزايدة دون حجز مبلغ تأمين في المحفظة، ويرد فوراً للخاسرين.<br>
+          &bull; <strong>نظام مكافحة القنص (Anti-Sniping):</strong> تمديد المزاد دقيقة تلقائياً إذا تمت مزايدة في آخر 10 ثوانٍ.<br>
+          &bull; <strong>القفل الموزع الذكي (Redisson Locks):</strong> معالجة طلبات المزايدة بترتيب دقيق لمنع أي خطأ حسابي.<br>
+          &bull; <strong>تحديث لحظي عبر الـ WebSocket:</strong> تحديث الأسعار والمزايدات حياً دون إعادة تحميل الصفحة.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Architecture Presentation</div>
+    <div>الصفحة 2 من 6</div>
+  </div>
+</div>
+
+<!-- SLIDE 3: KEY TECHNICAL ADVANTAGES -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">02 / المميزات الهندسية</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      أبرز الميزات البرمجية (Key Features)
+    </div>
+    <div class="slide-subtitle">ركائز الأمان المالي والأداء اللحظي الفائق في منصة صفقة</div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-blue">⚡ Real-Time Engine</span>
+        <div class="card-title">بث المزايدات اللحظي</div>
+        <p class="card-p">
+          ربط السيرفر بالمتصفحات عبر بروتوكول <strong>STOMP over WebSocket</strong>. بمجرد رفع السعر، يظهر فوراً لجميع المتفرجين دون أي تأخير.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple">🛡️ Redisson Locks</span>
+        <div class="card-title">منع تضارب المزايدات</div>
+        <p class="card-p">
+          تطبيق القفل الموزع <strong>RLock</strong> عبر Redis. يضمن معالجة المزايدة الواحدة بدقة حتى لو تقدم مئات المشترين في نفس اللحظة.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-green">💰 Wallet &amp; Deposit Escrow</span>
+        <div class="card-title">نظام المحفظة والتأمين</div>
+        <p class="card-p">
+          محفظة مالية رقمية لكل مستخدم. يتم تجميد التأمين تلقائياً، وفك الحجز فوراً لأي شخص يزايد عليه منافس آخر، مع تسوية العمولة (3%) آلياً.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-3 grid-3-spaced">
+      <div class="card">
+        <span class="badge badge-red">⏱️ Anti-Sniping Engine</span>
+        <div class="card-title">مكافحة قنص الثواني الأخيرة</div>
+        <p class="card-p">
+          نافذة رصد ذكية لآخر 10 ثوانٍ (Sniping Window). عند مزايدة أي شخص فيها، يتم تمديد العد التنازلي 60 ثانية إضافية لإعطاء فرصة عادلة للمنافسة.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-blue">🤖 Auto Schedulers</span>
+        <div class="card-title">إدارة تلقائية للمزادات</div>
+        <p class="card-p">
+          مهام مجدولة تفحص النظام كل 5 ثوانٍ، تبدأ المزادات المجدولة فور حلول وقتها، وتغلق المزادات المنتهية وتسوي الحسابات المالية آلياً.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple">🔐 High Security JWT</span>
+        <div class="card-title">مصادقة وتشفير متقدم</div>
+        <p class="card-p">
+          نظام حماية كامل عبر Spring Security وتوكنات JWT المشفرة بـ HMAC-SHA 384-bit مع صلاحيات دقيقة للبائعين، المشترين، والمسؤولين.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Architecture Presentation</div>
+    <div>الصفحة 3 من 6</div>
+  </div>
+</div>
+
+<!-- SLIDE 4: ARCHITECTURE & TECH STACK -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">03 / البنية البرمجية</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      المعمارية التقنية والبنية السحابية (Tech Stack)
+    </div>
+    <div class="slide-subtitle">فصل محكم بين الفرونت إند والباك إند وقواعد البيانات السحابية</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الطبقة البرمجية (Layer)</th>
+          <th>التقنيات المستخدمة (Technology)</th>
+          <th>الدور والمسؤولية في المشروع</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontend (الواجهة)</strong></td>
+          <td>React 18 &bull; Vite &bull; TypeScript &bull; Tailwind CSS</td>
+          <td>واجهة تطبيق تفاعلية فائقة السرعة بتصميم متجاوب بالكامل مع شاشات الموبايل والتابلت والكمبيوتر.</td>
+        </tr>
+        <tr>
+          <td><strong>Backend API (الخلفية)</strong></td>
+          <td>Spring Boot &bull; Java 17/24 &bull; Spring Data JPA</td>
+          <td>محرك الـ REST API، معالجة منطق المزادات، والتحكم الكامل في المحافظ والحسابات والعمليات المالية.</td>
+        </tr>
+        <tr>
+          <td><strong>Real-Time (الاتصال الحي)</strong></td>
+          <td>Spring WebSocket &bull; STOMP Protocol</td>
+          <td>بث بيانات الأسعار والتمديد والمزايدات الحية فور وقوعها لجميع المشتركين في غرفة المزاد.</td>
+        </tr>
+        <tr>
+          <td><strong>Concurrency &amp; Cache</strong></td>
+          <td>Redis &bull; Redisson Distributed Lock Engine</td>
+          <td>إدارة الأقفال الموزعة لمنع المزايدات المتزامنة وضمان النزاهة المحاسبية تحت الضغط العالي.</td>
+        </tr>
+        <tr>
+          <td><strong>Database (قاعدة البيانات)</strong></td>
+          <td>PostgreSQL &bull; Flyway DB Migrations</td>
+          <td>تخزين البيانات وفق أعلى معايير ACID Transactions، مع إنشاء ومتابعة الجداول وإصداراتها برمجياً.</td>
+        </tr>
+        <tr>
+          <td><strong>Cloud Hosting (الاستضافة)</strong></td>
+          <td>Railway (Backend + DB + Redis) &bull; Vercel (Frontend)</td>
+          <td>استضافة سحابية موزعة تضمن سرعة تحميل الفرونت إند والاتصال المباشر والآمن بالباك إند.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Architecture Presentation</div>
+    <div>الصفحة 4 من 6</div>
+  </div>
+</div>
+
+<!-- SLIDE 5: AUCTION LIFECYCLE -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">04 / رحلة البيانات</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      دورة حياة المزاد خطوة بخطوة (Auction Lifecycle)
+    </div>
+    <div class="slide-subtitle">كيف يتحرك المزاد برمجياً من لحظة رفعه بواسطة البائع حتى إغلاقه وتسليمه؟</div>
+
+    <div class="step-flow">
+      <div class="step-node">
+        <div class="step-num">1</div>
+        <div class="step-name">رفع المنتج والمزاد</div>
+        <div class="step-text">البائع يرفع الصور وتفاصيل السلعة ويحدد السعر الابتدائي وموعد البدء والانتهاء.</div>
+      </div>
+
+      <div class="step-node">
+        <div class="step-num">2</div>
+        <div class="step-name">التفعيل التلقائي</div>
+        <div class="step-text">الـ Scheduler يفحص الوقت كل 5 ثوانٍ، ويحول المزاد من (مجدول) إلى (نشط) فوراً.</div>
+      </div>
+
+      <div class="step-node">
+        <div class="step-num">3</div>
+        <div class="step-name">حجز تأمين المزايد</div>
+        <div class="step-text">يقوم النظام بتجميد مبلغ التأمين في محفظة المزايد لضمان الجدية قبل قبول العرض.</div>
+      </div>
+
+      <div class="step-node">
+        <div class="step-num">4</div>
+        <div class="step-name">البث والحماية</div>
+        <div class="step-text">يتم قفل المزاد عبر Redisson وتحديث السعر لحظياً، وتمديد الوقت إذا تمت مزايدة في آخر 10 ثوانٍ.</div>
+      </div>
+
+      <div class="step-node">
+        <div class="step-num">5</div>
+        <div class="step-name">التسوية الآلية</div>
+        <div class="step-text">إرجاع تأمين كل الخاسرين فوراً، خصم السعر من الفائز، وتحويل الأرباح للبائع بعد خصم عمولة المنصة (3%).</div>
+      </div>
+    </div>
+
+    <div class="card card-security">
+      <div class="card-title card-security-title">🔒 شروط الأمان الصارمة المطبقة في كل مرحلة:</div>
+      <p class="card-p card-p-compact">
+        &bull; يمنع البائع برمجياً من المزايدة على سلعته الخاصة.<br>
+        &bull; يمنع أي مستخدم من المزايدة ضد نفسه إذا كان هو صاحب أعلى سعر حالي.<br>
+        &bull; أي محاولة تعديل في الأرصدة تتم داخل معاملة بنكية معزولة (<code>@Transactional</code>) لضمان دقة الحسابات.
+      </p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Architecture Presentation</div>
+    <div>الصفحة 5 من 6</div>
+  </div>
+</div>
+
+<!-- SLIDE 6: CHALLENGES & FUTURE ROADMAP -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">05 / التحديات والمستقبل</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      التحديات الهندسية والرؤية المستقبلية
+    </div>
+    <div class="slide-subtitle">الدروس المستفادة والخطوات القادمة لتطوير المنصة</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge badge-purple">🛠️ التحديات التقنية التي تم التغلب عليها</span>
+        <div class="card-title">حلول عملية في بيئة الإنتاج السحابية</div>
+        <p class="card-p">
+          &bull; <strong>مزامنة التوقيت الزمني (Timezones):</strong> ضبط توقيت السيرفر السحابي و JVM بدقة على توقيت القاهرة (<code>Africa/Cairo</code>) لضمان دقة انطلاق المزادات.<br>
+          &bull; <strong>توجيه مسارات Vercel (SPA Rewrites):</strong> معالجة أخطاء 404 عند تحديث الصفحة بملف <code>vercel.json</code>.<br>
+          &bull; <strong>معالجة التشفير (JWT Base64 Security):</strong> فك وتركيب مفاتيح التشفير بأعلى معايير خوارزمية HMAC-SHA 384.<br>
+          &bull; <strong>تأمين الـ CORS:</strong> فتح الاتصال الآمن بين نطاق الفرونت إند على Vercel ونطاق الباك إند على Railway.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-blue">🚀 الرؤية المستقبلية (Roadmap)</span>
+        <div class="card-title">تطويرات الإصدار القادم للمنصة</div>
+        <p class="card-p">
+          &bull; <strong>بوابات الدفع الإلكتروني:</strong> ربط مباشر مع فوري، فودافون كاش، وبطاقات الدفع البنكية لشحن المحفظة.<br>
+          &bull; <strong>التحقق من الهوية (KYC):</strong> توثيق حسابات البائعين بالبطاقة القومية لمنع أي محاولات احتيال.<br>
+          &bull; <strong>تطبيق موبايل (Mobile App):</strong> إصدار تطبيق متوافق مع Android و iOS بتقنية React Native.<br>
+          &bull; <strong>إشعارات SMS و Push Notifications:</strong> تنبيه المزايد فوراً على هاتفه إذا زايد عليه منافس آخر.
+        </p>
+      </div>
+    </div>
+
+    <div class="closing-box">
+      <div class="closing-title">شكراً لكم &bull; منصة صفقة (Safqa)</div>
+      <div class="closing-subtitle">جاهزون لاستقبال استفساراتكم ومناقشة التفاصيل التقنية للمشروع ✨</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Architecture Presentation</div>
+    <div>الصفحة 6 من 6</div>
+  </div>
+</div>
+
+</body>
+</html>

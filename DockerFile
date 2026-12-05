@@ -1,0 +1,14 @@
+# 1. هات نظام لينكس خفيف متسطب عليه Java 21
+FROM eclipse-temurin:21-jre-alpine
+
+# 2. اعمل فولدر جوه الكونتينر اسمه app وادخل جواه
+WORKDIR /app
+
+# 3. انسخ ملف الـ jar من جهازك (من فولدر target) وحطه جوه الكونتينر باسم app.jar
+COPY target/*.jar app.jar
+
+# 4. عرف دوكر إن التطبيق بيستخدم بورت 8080
+EXPOSE 8080
+
+# 5. شغل المشروع أول ما الكونتينر يقوم
+ENTRYPOINT ["java", "-jar", "app.jar"]

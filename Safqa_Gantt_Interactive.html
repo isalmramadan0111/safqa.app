@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safqa Project Gantt Chart</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --excel-orange: #ea580c;
+            --excel-orange-light: #ffedd5;
+            --header-bg: #1e3a8a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 30px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 24px 32px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-card h1 {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .header-card p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .badge-info {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e293b;
+        }
+
+        /* Excel Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            text-align: left;
+            direction: ltr;
+        }
+
+        th {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 12px 14px;
+            border: 1px solid #1e3a8a;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            color: #334155;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .task-code {
+            font-weight: 700;
+            color: #2563eb;
+            text-align: center;
+        }
+
+        .num-cell {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Gantt Graphic Chart Styling */
+        .gantt-wrapper {
+            margin-top: 10px;
+            direction: ltr;
+        }
+
+        .gantt-axis-header {
+            display: grid;
+            grid-template-columns: 80px repeat(12, 1fr);
+            gap: 0;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .gantt-row {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            position: relative;
+        }
+
+        .gantt-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .task-label {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 13px;
+        }
+
+        .timeline-track {
+            position: relative;
+            height: 28px;
+            background-color: #f1f5f9;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            pointer-events: none;
+        }
+
+        .grid-line {
+            border-right: 1px solid rgba(203, 213, 225, 0.4);
+            height: 100%;
+        }
+
+        .gantt-bar {
+            position: absolute;
+            height: 22px;
+            top: 3px;
+            background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(234, 88, 12, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .gantt-bar:hover {
+            transform: scaleY(1.08);
+            filter: brightness(1.1);
+        }
+
+        .footer-box {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-card">
+        <div>
+            <h1>📊 Safqa Interactive Gantt Chart</h1>
+            <p>Project Schedule (Precedence & Duration) and Visual Timeline for Live Auction Platform</p>
+        </div>
+        <div class="badge-info">
+            Original Excel File Available: <code>Safqa_Gantt_Chart.xlsx</code>
+        </div>
+    </div>
+
+    <div class="grid-layout">
+        <!-- Table Card -->
+        <div class="card">
+            <h2 class="card-title">📋 Safqa Project Task Schedule (WBS)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 80px; text-align: center;">Task</th>
+                        <th>Task Description & Scope</th>
+                        <th style="width: 140px; text-align: center;">Precedence (Start Day)</th>
+                        <th style="width: 140px; text-align: center;">Duration (Days)</th>
+                        <th style="width: 140px; text-align: center;">End Day</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="task-code">A</td>
+                        <td><strong>Requirements & Architecture Design</strong></td>
+                        <td class="num-cell">0</td>
+                        <td class="num-cell">40</td>
+                        <td class="num-cell">40</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">B</td>
+                        <td><strong>Environment Setup</strong> (Docker, PostgreSQL, Redis, Spring Boot)</td>
+                        <td class="num-cell">0</td>
+                        <td class="num-cell">20</td>
+                        <td class="num-cell">20</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">C</td>
+                        <td><strong>Database Schema & Migrations</strong> (Flyway & JPA Schema)</td>
+                        <td class="num-cell">40</td>
+                        <td class="num-cell">15</td>
+                        <td class="num-cell">55</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">D</td>
+                        <td><strong>Security & Authentication</strong> (Spring Security & JWT Stateless Auth)</td>
+                        <td class="num-cell">40</td>
+                        <td class="num-cell">25</td>
+                        <td class="num-cell">65</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">E</td>
+                        <td><strong>Wallet & Deposit Escrow Engine</strong></td>
+                        <td class="num-cell">55</td>
+                        <td class="num-cell">15</td>
+                        <td class="num-cell">70</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">F</td>
+                        <td><strong>Product & Auction Engine API</strong></td>
+                        <td class="num-cell">40</td>
+                        <td class="num-cell">25</td>
+                        <td class="num-cell">65</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">G</td>
+                        <td><strong>Concurrency Control & Race Prevention</strong> (Redisson Distributed Locks)</td>
+                        <td class="num-cell">65</td>
+                        <td class="num-cell">10</td>
+                        <td class="num-cell">75</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">H</td>
+                        <td><strong>Real-Time WebSocket STOMP Live Bidding</strong></td>
+                        <td class="num-cell">75</td>
+                        <td class="num-cell">15</td>
+                        <td class="num-cell">90</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">I</td>
+                        <td><strong>Anti-Sniping Auto-Extension Engine</strong></td>
+                        <td class="num-cell">75</td>
+                        <td class="num-cell">10</td>
+                        <td class="num-cell">85</td>
+                    </tr>
+                    <tr>
+                        <td class="task-code">J</td>
+                        <td><strong>Auction Settlement, Audit & Deployment</strong></td>
+                        <td class="num-cell">85</td>
+                        <td class="num-cell">15</td>
+                        <td class="num-cell">100</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Graphic Gantt Card -->
+        <div class="card">
+            <h2 class="card-title">📈 Gantt Chart Visualizer</h2>
+            <div class="gantt-wrapper">
+                <!-- Timeline scale 0 to 120 -->
+                <div class="gantt-axis-header">
+                    <span>Task</span>
+                    <span>0</span>
+                    <span>10</span>
+                    <span>20</span>
+                    <span>30</span>
+                    <span>40</span>
+                    <span>50</span>
+                    <span>60</span>
+                    <span>70</span>
+                    <span>80</span>
+                    <span>90</span>
+                    <span>100</span>
+                    <span>110</span>
+                </div>
+
+                <!-- Total scale = 120 days for width calculations -->
+                <!-- Task A: 0 -> 40 (left: 0%, width: 33.33%) -->
+                <div class="gantt-row">
+                    <span class="task-label">Task A</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((0 / 120) * 100%); width: calc((40 / 120) * 100%);">40d</div>
+                    </div>
+                </div>
+
+                <!-- Task B: 0 -> 20 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task B</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((0 / 120) * 100%); width: calc((20 / 120) * 100%);">20d</div>
+                    </div>
+                </div>
+
+                <!-- Task C: 40 -> 55 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task C</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((40 / 120) * 100%); width: calc((15 / 120) * 100%);">15d</div>
+                    </div>
+                </div>
+
+                <!-- Task D: 40 -> 65 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task D</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((40 / 120) * 100%); width: calc((25 / 120) * 100%);">25d</div>
+                    </div>
+                </div>
+
+                <!-- Task E: 55 -> 70 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task E</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((55 / 120) * 100%); width: calc((15 / 120) * 100%);">15d</div>
+                    </div>
+                </div>
+
+                <!-- Task F: 40 -> 65 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task F</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((40 / 120) * 100%); width: calc((25 / 120) * 100%);">25d</div>
+                    </div>
+                </div>
+
+                <!-- Task G: 65 -> 75 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task G</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((65 / 120) * 100%); width: calc((10 / 120) * 100%);">10d</div>
+                    </div>
+                </div>
+
+                <!-- Task H: 75 -> 90 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task H</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((75 / 120) * 100%); width: calc((15 / 120) * 100%);">15d</div>
+                    </div>
+                </div>
+
+                <!-- Task I: 75 -> 85 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task I</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((75 / 120) * 100%); width: calc((10 / 120) * 100%);">10d</div>
+                    </div>
+                </div>
+
+                <!-- Task J: 85 -> 100 -->
+                <div class="gantt-row">
+                    <span class="task-label">Task J</span>
+                    <div class="timeline-track">
+                        <div class="grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="gantt-bar" style="left: calc((85 / 120) * 100%); width: calc((15 / 120) * 100%);">15d</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-box">
+        Safqa Real-Time Bidding Platform &bull; Project Timeline & Gantt Visualization
+    </div>
+</div>
+
+</body>
+</html>
