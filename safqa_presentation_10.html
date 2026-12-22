@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>عرض تقديمي شامل - منصة صفقة (Safqa) - 10 شرائح</title>
+  <link rel="stylesheet" href="safqa_presentation_10.css">
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: COVER ==================== -->
+<div class="slide cover-slide">
+  <div>
+    <div class="cover-badge">⚡ عرض تقديمي شامل • مشروع منصة المزادات اللحظية</div>
+    <div class="cover-title">منصة <span>صفقة (Safqa)</span></div>
+    <div class="cover-desc">
+      منصة رقمية عربية متكاملة لإدارة المزادات التفاعلية المباشرة، تجمع بين سرعة التحديث اللحظي، الأمان المالي بنظام التأمين، ومقاومة تضارب المزايدات المتزامنة.
+    </div>
+    <div class="cover-tags">
+      <div class="cover-tag-item">☕ Java 17 &bull; Spring Boot 4.1</div>
+      <div class="cover-tag-item">⚛️ React 19 &bull; Vite 8</div>
+      <div class="cover-tag-item">⚡ WebSocket / STOMP</div>
+      <div class="cover-tag-item">🔒 Redis &bull; Redisson Locks</div>
+      <div class="cover-tag-item">🐘 PostgreSQL &bull; Flyway</div>
+    </div>
+    <div class="cover-meta-grid">
+      <div class="cover-meta-item">
+        <div class="cover-meta-val">10</div>
+        <div class="cover-meta-lbl">شرائح العرض</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-val">RTL</div>
+        <div class="cover-meta-lbl">واجهة عربية كاملة</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-val">3%</div>
+        <div class="cover-meta-lbl">عمولة المنصة</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="cover-meta-val">5 ثوانٍ</div>
+        <div class="cover-meta-lbl">دورة الفحص التلقائي</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer-note">
+    إعداد وتقديم: فريق مشروع صفقة &bull; Safqa Real-Time Auction Platform &bull; 2026
+  </div>
+</div>
+
+<!-- ==================== SLIDE 2: PROBLEM, SOLUTION & KPIs ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">01 / الرؤية والمشكلة</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      المشكلة والحل (Problem &amp; Solution)
+    </div>
+    <div class="slide-subtitle">كيف تعالج منصة «صفقة» أبرز التحديات التي تواجه المزادات الإلكترونية التقليدية؟</div>
+
+    <div class="grid-2">
+      <div class="card card-problem">
+        <span class="badge badge-red">❌ تحديات المزادات التقليدية</span>
+        <div class="card-title">المزايدات الوهمية وقنص اللحظة الأخيرة</div>
+        <ul class="card-list">
+          <li><strong>غياب الجدية المالية:</strong> مشاركة مزايدين دون رصيد فعلي مما يرفع السعر بشكل وهمي ويضيع وقت البائع.</li>
+          <li><strong>قنص الثواني الأخيرة (Bid Sniping):</strong> خسارة المشتري الحقيقي في آخر لحظة دون فرصة للرد والمنافسة.</li>
+          <li><strong>تضارب الطلبات المتزامنة (Race Conditions):</strong> قبول مزايدتين متعارضتين عند ضغط المستخدمين في نفس اللحظة.</li>
+          <li><strong>بطء المتابعة اليدوية:</strong> اضطرار المستخدم لتحديث الصفحة باستمرار لمتابعة السعر والوقت المتبقي.</li>
+        </ul>
+      </div>
+
+      <div class="card card-solution">
+        <span class="badge badge-green">✅ الحل الهندسي في منصة صفقة</span>
+        <div class="card-title">بيئة مزايدة عادلة، آمنة، ولحظية</div>
+        <ul class="card-list">
+          <li><strong>نظام التأمين الإجباري (Deposit Escrow):</strong> تجميد مبلغ تأمين من المحفظة قبل المزايدة لضمان الجدية الكاملة.</li>
+          <li><strong>مكافحة القنص (Anti-Sniping):</strong> تمديد وقت المزاد تلقائياً 60 ثانية عند وصول مزايدة في آخر 10 ثوانٍ.</li>
+          <li><strong>الأقفال الموزعة (Redisson Locks):</strong> معالجة طلبات المزايدة بتسلسل محكم يمنع تضارب الأسعار والأرصدة.</li>
+          <li><strong>البث اللحظي (STOMP / WebSocket):</strong> تحديث السعر، أعلى مزايد، والتمديد فوراً لدى كل المتابعين.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="kpi-num">10 ثوانٍ</div>
+        <div class="kpi-label">نافذة رصد القنص (Sniping Window)</div>
+      </div>
+      <div class="kpi-box sky">
+        <div class="kpi-num">+60 ثانية</div>
+        <div class="kpi-label">مدة التمديد التلقائي للمزاد</div>
+      </div>
+      <div class="kpi-box emerald">
+        <div class="kpi-num">10%</div>
+        <div class="kpi-label">التأمين الافتراضي من السعر الابتدائي</div>
+      </div>
+      <div class="kpi-box amber">
+        <div class="kpi-num">3%</div>
+        <div class="kpi-label">عمولة المنصة عند التسوية النهائية</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 2 من 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 3: ROLES & FEATURES ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">02 / المزايا والأدوار</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      أدوار المستخدمين والمزايا الأساسية
+    </div>
+    <div class="slide-subtitle">تجربة متخصصة لكل طرف في دورة المزاد داخل واجهة عربية RTL متجاوبة</div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-blue">👤 المزايد (Bidder)</span>
+        <div class="card-title">تصفح ومزايدة مباشرة</div>
+        <ul class="card-list">
+          <li>إنشاء حساب وتسجيل الدخول عبر JWT.</li>
+          <li>تصفح وفرز المزادات النشطة حسب الفئة والسعر والوقت.</li>
+          <li>مشاهدة تفاصيل المنتج ومعرض الصور وسجل المزايدات.</li>
+          <li>المزايدة عبر REST أو المزايدة السريعة عبر STOMP.</li>
+          <li>استلام تنبيه فوري عند تجاوز العرض (Outbid).</li>
+          <li>شحن المحفظة ومتابعة الرصيد المتاح والمحجوز وسجل العمليات.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-green">🏷️ البائع (Seller)</span>
+        <div class="card-title">إدارة المنتجات والمزادات</div>
+        <ul class="card-list">
+          <li>إضافة منتجات جديدة مع تصنيفات واضحة.</li>
+          <li>رفع صور بصيغ <code>JPEG/PNG/WebP</code> بحد أقصى 5MB.</li>
+          <li>إنشاء مزاد بتحديد وقت البدء والانتهاء والسعر الابتدائي.</li>
+          <li>تحديد الحد الأدنى للزيادة ومبلغ التأمين (أو الافتراضي 10%).</li>
+          <li>متابعة جميع مزاداته في شاشة <code>/my-auctions</code>.</li>
+          <li>إلغاء المزاد عند الحاجة قبل إتمام التسوية.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple">🛡️ الإدارة (Admin)</span>
+        <div class="card-title">المراقبة والتسوية</div>
+        <ul class="card-list">
+          <li>الاطلاع على كافة المزادات عبر شاشة <code>/admin/settle</code>.</li>
+          <li>تصفية المزادات حسب الحالة (نشط، مجدول، مكتمل، ملغي).</li>
+          <li>إمكانية تنفيذ تسوية يدوية للمزادات من صلاحية Admin.</li>
+          <li>إمكانية إلغاء أي مزاد مخالف لقواعد المنصة.</li>
+          <li>مراقبة سجل العمليات المالية والعمولات في قاعدة البيانات.</li>
+          <li>حماية الصلاحيات عبر Spring Security وأدوار المستخدمين.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-info mt-14">
+      <div class="card-title-sm">✨ مزايا تشغيلية إضافية مدمجة في النظام</div>
+      <p class="card-p-sm">
+        &bull; <strong>مجدول تلقائي (Auto Scheduler):</strong> يفحص المزادات كل 5 ثوانٍ لتفعيل المجدول منها وإغلاق وتسوية المنتهي تلقائياً.
+        &nbsp;|&nbsp; <strong>رفع صور آمن:</strong> فحص البايتات السحرية (Magic Bytes) ورفض ملفات SVG والملفات الأكبر من 5MB.
+        &nbsp;|&nbsp; <strong>تصميم متجاوب بالكامل:</strong> يعمل بسلاسة على شاشات سطح المكتب (1280px) والهاتف المحمول (390px).
+      </p>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 3 من 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 4: ARCHITECTURE & TECH STACK ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">03 / المعمارية التقنية</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      المعمارية التقنية (System Architecture &amp; Tech Stack)
+    </div>
+    <div class="slide-subtitle">فصل واضح بين الواجهة التفاعلية، خدمات الـ Backend، محرك الأقفال الموزعة، وقاعدة البيانات</div>
+
+    <div class="arch-flow">
+      <div class="arch-box primary">
+        <div class="arch-box-title">⚛️ React 19 + Vite</div>
+        <div class="arch-box-sub">Arabic RTL UI &bull; Tailwind v4</div>
+      </div>
+      <div class="arch-arrow">⇄</div>
+      <div class="arch-box sky">
+        <div class="arch-box-title">REST / JWT &amp; STOMP</div>
+        <div class="arch-box-sub"><code>/api/v1</code> &bull; <code>/ws</code></div>
+      </div>
+      <div class="arch-arrow">⇄</div>
+      <div class="arch-box primary">
+        <div class="arch-box-title">☕ Spring Boot 4.1</div>
+        <div class="arch-box-sub">Services + Scheduler (5s)</div>
+      </div>
+      <div class="arch-arrow">⇄</div>
+      <div class="arch-box green">
+        <div class="arch-box-title">PostgreSQL + Redis</div>
+        <div class="arch-box-sub">Flyway &bull; Redisson Locks &bull; Uploads</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 21%;">الطبقة (Layer)</th>
+          <th style="width: 34%;">التقنيات والإصدارات المستخدمة</th>
+          <th>الدور داخل مشروع صفقة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontend UI</strong></td>
+          <td>React 19.3 &bull; Vite 8.4 &bull; TypeScript 7 &bull; Tailwind v4</td>
+          <td>واجهة عربية سريعة RTL مع TanStack Query و Axios و React Router 7 وخط Tajawal.</td>
+        </tr>
+        <tr>
+          <td><strong>Backend Framework</strong></td>
+          <td>Java 17 &bull; Spring Boot 4.1.1 &bull; Spring Data JPA</td>
+          <td>بناء REST API وإدارة منطق المزادات والمحافظ والتسوية والمهام المجدولة.</td>
+        </tr>
+        <tr>
+          <td><strong>Real-Time Engine</strong></td>
+          <td>Spring WebSocket &bull; STOMP <code>/ws</code> (+ SockJS)</td>
+          <td>بث الأسعار اللحظية، تمديد الوقت، تغيير الحالة، وتنبيهات تجاوز العرض (Outbid).</td>
+        </tr>
+        <tr>
+          <td><strong>Concurrency &amp; Locks</strong></td>
+          <td>Redis 7 &bull; Redisson 3.45.0</td>
+          <td>تطبيق أقفال موزعة <code>RLock</code> على مستوى كل مزاد لمنع تضارب المزايدات المتزامنة.</td>
+        </tr>
+        <tr>
+          <td><strong>Database &amp; Migrations</strong></td>
+          <td>PostgreSQL 16 &bull; Flyway (<code>V1__init_schema.sql</code>)</td>
+          <td>تخزين متين بمعاملات ACID مع إدارة وتوثيق تغييرات المخطط برمجياً.</td>
+        </tr>
+        <tr>
+          <td><strong>Security &amp; Auth</strong></td>
+          <td>Spring Security &bull; JJWT 0.12.6</td>
+          <td>مصادقة عديمة الحالة (Stateless) بتوكنات JWT وتحديد صلاحيات <code>USER</code> / <code>ADMIN</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Testing &amp; Tooling</strong></td>
+          <td>JUnit 5 &bull; Testcontainers &bull; Puppeteer Core</td>
+          <td>اختبارات تكامل لقاعدة البيانات ورفع الصور، و 8 سكربتات E2E للتحقق من الواجهة والبث.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 4 من 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 5: LIFECYCLE & DATA MODEL ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">04 / دورة الحياة والبيانات</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      دورة حياة المزاد ونموذج البيانات (Lifecycle &amp; Data Model)
+    </div>
+    <div class="slide-subtitle">رحلة المزاد من لحظة إنشائه وحتى تسوية المبالغ وتحويل الأرباح</div>
+
+    <div class="step-flow">
+      <div class="step-node">
+        <div class="step-num">1</div>
+        <div class="step-name">رفع المنتج والمزاد</div>
+        <div class="step-text">البائع ينشئ المنتج ويرفع الصور ويحدد السعر الابتدائي وموعد البدء والانتهاء.</div>
+      </div>
+      <div class="step-node">
+        <div class="step-num">2</div>
+        <div class="step-name">التفعيل التلقائي</div>
+        <div class="step-text">المجدول يفحص الوقت كل 5 ثوانٍ ويحوّل المزاد من مجدول إلى نشط تلقائياً.</div>
+      </div>
+      <div class="step-node">
+        <div class="step-num">3</div>
+        <div class="step-name">حجز التأمين</div>
+        <div class="step-text">تجميد مبلغ التأمين من رصيد المزايد لضمان الجدية قبل قبول أي عرض سعر.</div>
+      </div>
+      <div class="step-node">
+        <div class="step-num">4</div>
+        <div class="step-name">المزايدة والحماية</div>
+        <div class="step-text">قفل Redisson، تحقق من القيمة، بث السعر لحظياً، وتمديد 60 ثانية عند القنص.</div>
+      </div>
+      <div class="step-node">
+        <div class="step-num">5</div>
+        <div class="step-name">التسوية الآلية</div>
+        <div class="step-text">خصم الباقي من الفائز، رد التأمين للخاسرين، وتحويل صافي المبلغ للبائع بعد 3%.</div>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <span class="status-chip st-sched">SCHEDULED</span>
+      <span>←</span>
+      <span class="status-chip st-active">ACTIVE</span>
+      <span>←</span>
+      <span class="status-chip st-ext">EXTENDED (+60s)</span>
+      <span>←</span>
+      <span class="status-chip st-done">COMPLETED</span>
+      <span style="color:#94a3b8; margin:0 6px;">|</span>
+      <span class="status-chip st-cancel">CANCELLED</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card card-sm">
+        <div class="card-title-sm">👤 User</div>
+        <p class="card-p-sm">بيانات المستخدم، البريد، كلمة المرور المشفرة، والدور (<code>USER</code> / <code>ADMIN</code>).</p>
+      </div>
+      <div class="card card-sm">
+        <div class="card-title-sm">💼 Wallet &amp; Transaction</div>
+        <p class="card-p-sm">الرصيد المتاح <code>availableBalance</code> والمحجوز <code>heldBalance</code> وسجل حركات مالية كامل.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="card-title-sm">🔒 DepositHold</div>
+        <p class="card-p-sm">تتبع مبالغ التأمين المجمدة لكل مزايد داخل كل مزاد وحالة فكها أو استهلاكها.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="card-title-sm">📦 Product</div>
+        <p class="card-p-sm">اسم ووصف السلعة، الفئة، الصور المرفوعة، ومرجع البائع المالك لها.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="card-title-sm">⏱️ Auction</div>
+        <p class="card-p-sm">السعر الابتدائي والحالي، الحد الأدنى للزيادة، التأمين، التوقيت، والحالة.</p>
+      </div>
+      <div class="card card-sm">
+        <div class="card-title-sm">📈 Bid</div>
+        <p class="card-p-sm">سجل جميع عروض الأسعار المرتبطة بالمزاد، قيمة كل عرض، المزايد، والتوقيت الدقيق.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 5 من 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 6: WALLET, ESCROW & MONEY RULES ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">05 / النظام المالي</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      نظام المحفظة وحجز التأمين (Wallet &amp; Deposit Escrow)
+    </div>
+    <div class="slide-subtitle">فصل دقيق بين الرصيد المتاح والمحجوز مع سجل تدقيق مالي لكل عملية</div>
+
+    <div class="grid-2-wide-right">
+      <div>
+        <div class="grid-2">
+          <div class="formula-box">
+            <div class="formula-val">10%</div>
+            <div class="formula-lbl">التأمين الافتراضي من السعر الابتدائي</div>
+          </div>
+          <div class="formula-box">
+            <div class="formula-val">3%</div>
+            <div class="formula-lbl">عمولة المنصة من السعر النهائي</div>
+          </div>
+        </div>
+
+        <div class="card mt-12">
+          <span class="badge badge-green">💰 القواعد المالية (Money Rules)</span>
+          <ul class="card-list">
+            <li><strong>الرصيد المتاح (<code>availableBalance</code>):</strong> الرصيد القابل للشحن أو السحب أو دفع باقي قيمة الفوز.</li>
+            <li><strong>الرصيد المحجوز (<code>heldBalance</code>):</strong> مبلغ التأمين المجمد للمزايدة النشطة، لا يمكن صرفه في مزاد آخر.</li>
+            <li><strong>تدوير التأمين تلقائياً:</strong> عند تجاوز عرضك بواسطة منافس جديد، ينتقل التأمين ويُرد الرصيد المحجوز لك.</li>
+            <li><strong>صافي ربح البائع:</strong> يُضاف لمحفظة البائع تلقائياً مبلغ <code>finalPrice - commission</code>.</li>
+            <li><strong>سجل الحركات (<code>WalletTransaction</code>):</strong> يوثق كل عملية شحن، حجز، استرداد، خصم، أو عمولة <code>COMMISSION</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card card-amber mt-12">
+          <div class="card-title-sm">⚖️ تسوية الفائز عند إغلاق المزاد</div>
+          <p class="card-p-sm">
+            يُستهلك التأمين المحجوز أولاً ثم يُخصم المتبقي من الرصيد المتاح. في حالة عدم كفاية الرصيد يدعم التصميم مسار <code>PENDING_PAYMENT</code> كحالة متابعة مالية.
+          </p>
+        </div>
+      </div>
+
+      <div class="shot-frame h-tall">
+        <img src="safqa/docs/screenshots/04-wallet.png" alt="شاشة المحفظة وسجل العمليات">
+        <div class="shot-caption">لقطة حقيقية من التطبيق: شاشة المحفظة والرصيد المتاح والمحجوز</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 6 من 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 7: REAL-TIME, LOCKS & ANTI-SNIPING ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">06 / اللحظية والتزامن</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      المزايدة اللحظية والأقفال الموزعة (Real-Time &amp; Anti-Sniping)
+    </div>
+    <div class="slide-subtitle">كيف يحافظ «صفقة» على سرعة الاستجابة ودقة السعر عند تزامن المزايدات؟</div>
+
+    <div class="grid-2-wide-left">
+      <div class="shot-frame h-tall">
+        <img src="safqa/docs/screenshots/03-live-bidding.png" alt="شاشة المزايدة المباشرة">
+        <div class="shot-caption">لقطة حقيقية: تأكيد المزايدة والتحديث اللحظي للسعر</div>
+      </div>
+
+      <div>
+        <div class="card">
+          <span class="badge badge-purple">🔒 Redisson Distributed Lock</span>
+          <div class="card-title-sm">معالجة آمنة للمزايدات المتزامنة</div>
+          <p class="card-p-sm">
+            عند استلام أي مزايدة، يحصل <code>BidService</code> على قفل موزع خاص بمعرّف المزاد عبر Redis. يتم التحقق من الصلاحية والحد الأدنى للزيادة وحجز التأمين وحفظ السعر قبل فك القفل.
+          </p>
+        </div>
+
+        <div class="card mt-10">
+          <span class="badge badge-blue">⚡ STOMP over WebSocket</span>
+          <div class="card-title-sm">قنوات البث المباشر (<code>/ws</code>)</div>
+          <ul class="card-list" style="font-size: 11.2px; line-height: 1.55;">
+            <li><code>/topic/auctions/{id}</code> — السعر، التمديد، والحالة لمزاد معين.</li>
+            <li><code>/topic/auctions</code> — تحديث قائمة المزادات النشطة في الرئيسية.</li>
+            <li><code>/topic/users/{id}/outbid</code> — تنبيه تجاوز العرض للمزايد السابق.</li>
+            <li><code>/app/auctions/{id}/bid</code> — إرسال مزايدة سريعة عبر WebSocket.</li>
+          </ul>
+        </div>
+
+        <div class="card card-info mt-10">
+          <div class="card-title-sm">⏱️ آلية مكافحة قنص الثواني (Anti-Sniping)</div>
+          <div class="sniping-bar">
+            <div class="sniping-seg-normal">الوقت الطبيعي للمزاد</div>
+            <div class="sniping-seg-window">آخر 10 ثوانٍ</div>
+            <div class="sniping-seg-ext">+60 ثانية تمديد</div>
+          </div>
+          <p class="card-p-sm">
+            إذا وصلت مزايدة صحيحة داخل آخر <strong>10 ثوانٍ</strong>، يمدد النظام وقت الإغلاق <strong>60 ثانية</strong> تلقائياً ويبث الوقت الجديد لجميع المشاهدين في نفس اللحظة.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 7 من 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 8: UI SHOWCASE (DESKTOP & MOBILE) ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">07 / واجهات المستخدم</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      جولة في واجهات التطبيق (Desktop &amp; Mobile UI)
+    </div>
+    <div class="slide-subtitle">تصميم عربي RTL عصري ومتجاوب بالكامل مع شاشات الكمبيوتر والهاتف</div>
+
+    <div class="grid-2-wide-right">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div class="shot-frame h-med">
+          <img src="safqa/docs/screenshots/01-home.png" alt="الصفحة الرئيسية">
+          <div class="shot-caption">01 — الصفحة الرئيسية وبطاقات المزادات النشطة مع الفرز والتصفية</div>
+        </div>
+        <div class="shot-frame h-sm">
+          <img src="safqa/docs/screenshots/02-auction-detail.png" alt="تفاصيل المزاد">
+          <div class="shot-caption">02 — صفحة تفاصيل المزاد، معرض الصور، ولوحة المزايدة الحية</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mobile-pair">
+          <div class="shot-frame h-mob">
+            <img src="safqa/docs/screenshots/09-home-mobile.png" alt="الرئيسية على الموبايل">
+            <div class="shot-caption">03 — الرئيسية (موبايل 390px)</div>
+          </div>
+          <div class="shot-frame h-mob">
+            <img src="safqa/docs/screenshots/10-auction-detail-mobile.png" alt="تفاصيل المزاد موبايل">
+            <div class="shot-caption">04 — تفاصيل المزاد (موبايل)</div>
+          </div>
+        </div>
+        <div class="card card-indigo mt-10">
+          <div class="card-title-sm">🎨 أبرز نقاط تجربة المستخدم (UX)</div>
+          <p class="card-p-sm">
+            دعم كامل للاتجاه من اليمين لليسار (RTL) باستخدام خط <strong>Tajawal</strong>، عداد تنازلي لحظي، حالات تحميل وأخطاء واضحة بالعربية، وصفحة مخصصة لعدم وجود المسار (404).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 8 من 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 9: SELLER, ADMIN & SECURITY ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">08 / البائع والإدارة والأمان</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      لوحات البائع والإدارة وضوابط الأمان
+    </div>
+    <div class="slide-subtitle">تحكم كامل في إنشاء المزادات ومراقبتها مع حماية صارمة للعمليات المالية</div>
+
+    <div class="grid-3">
+      <div class="shot-frame h-sm">
+        <img src="safqa/docs/screenshots/05-new-auction.png" alt="إنشاء مزاد جديد">
+        <div class="shot-caption">إنشاء منتج ومزاد جديد (<code>/auctions/new</code>)</div>
+      </div>
+      <div class="shot-frame h-sm">
+        <img src="safqa/docs/screenshots/06-my-auctions.png" alt="مزاداتي">
+        <div class="shot-caption">شاشة مزادات البائع (<code>/my-auctions</code>)</div>
+      </div>
+      <div class="shot-frame h-sm">
+        <img src="safqa/docs/screenshots/07-admin-settle.png" alt="شاشة الإدارة">
+        <div class="shot-caption">لوحة الإدارة والتسوية (<code>/admin/settle</code>)</div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-12">
+      <div class="card">
+        <span class="badge badge-purple">🔐 ضوابط الأمان والنزاهة</span>
+        <ul class="card-list" style="font-size: 11.4px; line-height: 1.6;">
+          <li><strong>JWT Stateless Auth:</strong> التحقق من التوكن وصلاحية الدور في كل طلب محمي.</li>
+          <li><strong>منع تضارب المصالح:</strong> يُمنع البائع برمجياً من المزايدة على منتجه الخاص.</li>
+          <li><strong>منع المزايدة الذاتية:</strong> لا يمكن لصاحب أعلى عرض حالياً المزايدة ضد نفسه.</li>
+          <li><strong>معاملات ذرية:</strong> تغييرات الأرصدة والتأمين تتم داخل <code>@Transactional</code>.</li>
+          <li><strong>حماية رفع الصور:</strong> التحقق من المحتوى الفعلي وحظر صيغ <code>SVG</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-blue">🔌 أبرز نقاط الـ REST API</span>
+        <p class="card-p-sm" style="margin-bottom: 6px;">المسار الأساسي: <code>/api/v1</code> مع ترويسة <code>Authorization: Bearer</code> للمسارات المحمية.</p>
+        <div class="endpoint-strip">
+          <div class="endpoint-pill"><strong>POST</strong> /auth/register</div>
+          <div class="endpoint-pill"><strong>POST</strong> /auth/login</div>
+          <div class="endpoint-pill"><strong>GET</strong> /auctions/active</div>
+          <div class="endpoint-pill"><strong>POST</strong> /auctions</div>
+          <div class="endpoint-pill"><strong>POST</strong> /bids</div>
+          <div class="endpoint-pill"><strong>POST</strong> /images/upload</div>
+          <div class="endpoint-pill"><strong>GET</strong> /wallet</div>
+          <div class="endpoint-pill"><strong>POST</strong> /wallet/topup</div>
+          <div class="endpoint-pill"><strong>POST</strong> /wallet/auctions/{id}/deposit</div>
+          <div class="endpoint-pill"><strong>POST</strong> /wallet/auctions/{id}/settle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 9 من 10</div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 10: TESTING, CHALLENGES & ROADMAP ==================== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="logo">صفقة <span>Safqa</span></div>
+    <div class="slide-tag">09 / الاختبارات والمستقبل</div>
+  </div>
+  <div class="slide-content">
+    <div class="slide-title">
+      <div class="slide-title-bar"></div>
+      الاختبارات، الدروس المستفادة، والرؤية المستقبلية
+    </div>
+    <div class="slide-subtitle">تقييم واقعي لجودة المشروع الحالية والخطوات المقترحة للإطلاق الإنتاجي</div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-green">🧪 الاختبارات والتحقق</span>
+        <div class="card-title-sm">تغطية الخلفية والواجهة</div>
+        <ul class="card-list" style="font-size: 11.2px; line-height: 1.58;">
+          <li>اختبارات <strong>JUnit 5 + Testcontainers</strong> للتحقق من مخطط PostgreSQL والمستودعات.</li>
+          <li>اختبارات أمان رفع الصور (Magic Bytes، رفض SVG، حد الحجم).</li>
+          <li><strong>8 سكربتات E2E</strong> باستخدام Puppeteer للمصادقة، التصفح، المزايدة اللحظية، التسوية، وشاشات البائع.</li>
+          <li>فحص جودة الواجهة عبر <code>tsc -b</code> و <code>vite build</code> و <code>oxlint</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card card-amber">
+        <span class="badge badge-amber">⚠️ قيود النموذج الجامعي</span>
+        <div class="card-title-sm">ملاحظات الشفافية التقنية</div>
+        <ul class="card-list" style="font-size: 11.2px; line-height: 1.58;">
+          <li>المشروع نموذج جامعي (Prototype) وليس جاهزاً للإنتاج مباشرة.</li>
+          <li>يجب استبدال أسرار JWT وقاعدة البيانات بمتغيرات بيئة آمنة قبل أي نشر.</li>
+          <li>توحيد principal التوكن لتحسين إشعارات <code>/user/queue/notifications</code> الخاصة.</li>
+          <li>إضافة شرط التحقق من انتهاء الوقت في مسار التسوية اليدوية للإدارة.</li>
+        </ul>
+      </div>
+
+      <div class="card card-info">
+        <span class="badge badge-blue">🚀 الرؤية المستقبلية (Roadmap)</span>
+        <div class="card-title-sm">تطويرات الإصدار القادم</div>
+        <ul class="card-list" style="font-size: 11.2px; line-height: 1.58;">
+          <li><strong>بوابات الدفع:</strong> ربط فوري، فودافون كاش، والبطاقات البنكية لشحن المحفظة.</li>
+          <li><strong>توثيق الهوية (KYC):</strong> التحقق من هوية البائعين لرفع مستوى الموثوقية.</li>
+          <li><strong>تطبيق الموبايل:</strong> نسخة iOS و Android عبر React Native.</li>
+          <li><strong>إشعارات Push و SMS:</strong> تنبيه فوري خارج المتصفح عند تجاوز العرض.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="closing-box">
+      <div class="closing-title">شكراً لحسن استماعكم &bull; منصة صفقة (Safqa)</div>
+      <div class="closing-subtitle">جاهزون للإجابة عن أسئلتكم واستعراض العرض التجريبي المباشر للنظام ✨</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <div>Safqa Platform &bull; Presentation</div>
+    <div>الصفحة 10 من 10</div>
+  </div>
+</div>
+
+</body>
+</html>

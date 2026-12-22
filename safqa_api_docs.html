@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>توثيق وشرح APIs - منصة صفقة (Safqa)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 11mm 11mm 13mm 11mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 12.2px;
+      line-height: 1.7;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .cover-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #3730a3 55%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .cover-banner h1 {
+      font-size: 23px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .cover-banner p {
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 14px 0 8px;
+      padding: 5px 12px 5px 0;
+      border-right: 5px solid #4f46e5;
+      background: #f8fafc;
+      border-radius: 6px;
+    }
+
+    .section-title.sky { border-right-color: #0284c7; }
+    .section-title.green { border-right-color: #059669; }
+
+    .card {
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid #4f46e5;
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 9px;
+      background: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card.sky { border-right-color: #0284c7; background: #f0f9ff; }
+    .card.green { border-right-color: #059669; background: #f0fdf4; }
+    .card.amber { border-right-color: #d97706; background: #fffbeb; border-color: #fde68a; }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .card ul, .card ol {
+      padding-right: 18px;
+      margin: 3px 0;
+    }
+
+    .card li {
+      margin-bottom: 2px;
+    }
+
+    code {
+      background: #e2e8f0;
+      color: #312e81;
+      padding: 0.5px 4.5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 10.6px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: 11px;
+    }
+
+    .sub-heading {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0369a1;
+      margin: 8px 0 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 6px 8px;
+      text-align: right;
+      font-weight: 800;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    td {
+      padding: 5.5px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .method {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9.8px;
+      font-weight: 800;
+      font-family: Consolas, monospace;
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .m-post { background: #dcfce7; color: #166534; }
+    .m-get { background: #dbeafe; color: #1e40af; }
+
+    .path-cell {
+      font-family: Consolas, monospace;
+      font-size: 10.4px;
+      direction: ltr;
+      text-align: left;
+      white-space: nowrap;
+      color: #312e81;
+      font-weight: 700;
+    }
+
+    .auth-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9.6px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .a-pub { background: #f1f5f9; color: #475569; }
+    .a-jwt { background: #eef2ff; color: #4338ca; }
+    .a-adm { background: #fee2e2; color: #b91c1c; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 10.8px;
+      color: #64748b;
+      margin-top: 12px;
+      padding-top: 6px;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover-banner">
+    <h1>توثيق وشرح الـ APIs — منصة صفقة (Safqa)</h1>
+    <p>شرح تفصيلي لملفات الأمان، وحدات التحكم (Controllers)، ومنطق الأعمال (Services)</p>
+    <div class="meta-bar">
+      <div class="meta-pill">safqa.app/security (4)</div>
+      <div class="meta-pill">safqa.app/controller (4)</div>
+      <div class="meta-pill">safqa.app/service (6)</div>
+    </div>
+  </div>
+
+  <!-- ================= SECTION 1: SECURITY ================= -->
+  <div class="section-title">1) طبقة الأمان (<code>security/</code>) — المصادقة عبر JWT</div>
+
+  <div class="card">
+    <div class="card-title"><code>CustomUserDetails.java</code></div>
+    <ul>
+      <li>يغلف كيان <code>User</code> ليتوافق مع واجهة <code>UserDetails</code> في Spring Security.</li>
+      <li>البريد الإلكتروني (<code>getUsername()</code>) هو معرّف الدخول.</li>
+      <li>تُرجَع الصلاحية بصيغة <code>ROLE_&lt;ROLE&gt;</code> مثل <code>ROLE_USER</code> أو <code>ROLE_ADMIN</code>.</li>
+      <li>الحساب دائماً مفعّل وغير مقفل (جميع دوال الحالة تُرجع <code>true</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><code>CustomUserDetailsService.java</code></div>
+    <ul>
+      <li>يحمّل بيانات المستخدم من <code>UserRepository.findByEmail(email)</code> عند تسجيل الدخول أو فحص التوكن.</li>
+      <li>يرمي <code>UsernameNotFoundException</code> إذا لم يوجد مستخدم بهذا البريد.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><code>JwtService.java</code></div>
+    <ul>
+      <li><code>generateToken(...)</code>: ينشئ توكن JWT موقّع بمفتاح <strong>HMAC-SHA</strong> (مفكوك من Base64 عبر <code>jwtProperties.getSecretKey()</code>) ويضم <code>sub</code> (الإيميل) وتاريخ الإصدار والانتهاء.</li>
+      <li><code>extractUsername(...)</code> و <code>extractClaim(...)</code>: استخراج البيانات من الـ Claims.</li>
+      <li><code>isTokenValid(...)</code>: يتحقق من تطابق الإيميل وعدم انتهاء صلاحية التوكن.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><code>JwtAuthFilter.java</code> (فلتر لكل طلب <code>OncePerRequestFilter</code>)</div>
+    <ol>
+      <li>يقرأ الترويسة <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+      <li>إذا لم توجد أو لم تبدأ بـ <code>Bearer </code>، يمرر الطلب كما هو.</li>
+      <li>يستخرج الإيميل من التوكن ويحمّل <code>UserDetails</code>، وإذا كان التوكن صالحاً يضع <code>UsernamePasswordAuthenticationToken</code> داخل <code>SecurityContextHolder</code>.</li>
+    </ol>
+  </div>
+
+  <!-- ================= SECTION 2: CONTROLLERS ================= -->
+  <div class="section-title sky">2) طبقة الـ REST APIs (<code>controller/</code>)</div>
+
+  <div class="table-wrap">
+    <div class="sub-heading">أ. المصادقة — <code>AuthController</code> (<code>/api/v1/auth</code>)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 9%;">Method</th>
+          <th style="width: 31%;">المسار</th>
+          <th>الوصف</th>
+          <th style="width: 10%;">Status</th>
+          <th style="width: 14%;">الصلاحية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method m-post">POST</span></td>
+          <td class="path-cell">/api/v1/auth/register</td>
+          <td>تسجيل مستخدم جديد + إنشاء محفظة برصيد <code>0</code> + إرجاع JWT</td>
+          <td><code>201</code></td>
+          <td><span class="auth-pill a-pub">عام</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-post">POST</span></td>
+          <td class="path-cell">/api/v1/auth/login</td>
+          <td>التحقق من الإيميل وكلمة المرور وإرجاع JWT</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-pub">عام</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <div class="sub-heading">ب. المزادات — <code>AuctionController</code> (<code>/api/v1/auctions</code>)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 9%;">Method</th>
+          <th style="width: 31%;">المسار</th>
+          <th>الوصف</th>
+          <th style="width: 10%;">Status</th>
+          <th style="width: 14%;">الصلاحية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method m-post">POST</span></td>
+          <td class="path-cell">/api/v1/auctions</td>
+          <td>إنشاء مزاد جديد لمنتج يملكه البائع الحالي</td>
+          <td><code>201</code></td>
+          <td><span class="auth-pill a-jwt">JWT</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-get">GET</span></td>
+          <td class="path-cell">/api/v1/auctions/active</td>
+          <td>عرض المزادات النشطة مع Pagination (<code>size=20</code>, ترتيب <code>endTime ASC</code>)</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-pub">عام</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-get">GET</span></td>
+          <td class="path-cell">/api/v1/auctions/{id}</td>
+          <td>عرض تفاصيل مزاد معيّن</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-pub">عام</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-post">POST</span></td>
+          <td class="path-cell">/api/v1/auctions/{id}/cancel</td>
+          <td>إلغاء المزاد وفك حجز جميع التأمينات (يمرر <code>isAdmin</code>)</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-jwt">المالك/Admin</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-get">GET</span></td>
+          <td class="path-cell">/api/v1/auctions/my</td>
+          <td>عرض مزادات البائع الحالي (مرتبة بـ <code>createdAt DESC</code>)</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-jwt">JWT</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <div class="sub-heading">ج. المزايدات — <code>BidController</code> (<code>/api/v1/bids</code>)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 9%;">Method</th>
+          <th style="width: 31%;">المسار</th>
+          <th>الوصف</th>
+          <th style="width: 10%;">Status</th>
+          <th style="width: 14%;">الصلاحية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method m-post">POST</span></td>
+          <td class="path-cell">/api/v1/bids</td>
+          <td>تقديم مزايدة جديدة تحت حماية قفل Redis الموزع</td>
+          <td><code>201</code></td>
+          <td><span class="auth-pill a-jwt">JWT</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-get">GET</span></td>
+          <td class="path-cell">/api/v1/bids/auction/{auctionId}</td>
+          <td>عرض سجل المزايدات لمزاد معيّن مع Pagination</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-pub">عام</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-get">GET</span></td>
+          <td class="path-cell">/api/v1/bids/auction/{auctionId}/highest</td>
+          <td>أعلى مزايدة حالية (أو <code>204 No Content</code> لو لا يوجد)</td>
+          <td><code>200/204</code></td>
+          <td><span class="auth-pill a-pub">عام</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <div class="sub-heading">د. المحفظة والتأمين والتسوية — <code>WalletController</code> (<code>/api/v1/wallet</code>)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 9%;">Method</th>
+          <th style="width: 31%;">المسار</th>
+          <th>الوصف</th>
+          <th style="width: 10%;">Status</th>
+          <th style="width: 14%;">الصلاحية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="method m-get">GET</span></td>
+          <td class="path-cell">/api/v1/wallet</td>
+          <td>الاستعلام عن الرصيد المتاح والمحجوز للمستخدم الحالي</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-jwt">JWT</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-post">POST</span></td>
+          <td class="path-cell">/api/v1/wallet/topup</td>
+          <td>شحن الرصيد المتاح للمحفظة</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-jwt">JWT</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-get">GET</span></td>
+          <td class="path-cell">/api/v1/wallet/transactions</td>
+          <td>سجل الحركات المالية مع Pagination (<code>createdAt DESC</code>)</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-jwt">JWT</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-post">POST</span></td>
+          <td class="path-cell">/api/v1/wallet/auctions/{id}/deposit</td>
+          <td>حجز مبلغ التأمين لدخول مزاد معيّن</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-jwt">JWT</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-get">GET</span></td>
+          <td class="path-cell">/api/v1/wallet/auctions/{id}/deposit</td>
+          <td>الاستعلام عن حالة تأمين المستخدم في مزاد معيّن</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-jwt">JWT</span></td>
+        </tr>
+        <tr>
+          <td><span class="method m-post">POST</span></td>
+          <td class="path-cell">/api/v1/wallet/auctions/{id}/settle</td>
+          <td>تسوية المزاد وتوزيع المستحقات واقتطاع العمولة</td>
+          <td><code>200</code></td>
+          <td><span class="auth-pill a-adm">ADMIN فقط</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================= SECTION 3: SERVICES ================= -->
+  <div class="section-title green">3) طبقة منطق الأعمال (<code>service/</code>)</div>
+
+  <div class="card green">
+    <div class="card-title"><code>AuthService.java</code></div>
+    <ul>
+      <li><code>register</code>: يتحقق من عدم تكرار الإيميل، يشفّر كلمة المرور بـ <code>PasswordEncoder</code>، يحفظ المستخدم، <strong>ينشئ له <code>Wallet</code> تلقائياً برصيد 0</strong>، ويُصدر JWT.</li>
+      <li><code>login</code>: يستخدم <code>AuthenticationManager.authenticate(...)</code> ثم يُصدر JWT.</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><code>AuctionService.java</code></div>
+    <ul>
+      <li><code>createAuction</code>: يتحقق أن المنتج مملوك للبائع، غير مرتبط بمزاد <code>ACTIVE</code> أو <code>SCHEDULED</code>، وأن <code>startTime &lt; endTime</code>. يحسب التأمين الافتراضي (<code>10%</code>) إذا لم يُحدد، ويضبط الحالة الأولية (<code>ACTIVE</code> أو <code>SCHEDULED</code>).</li>
+      <li><code>cancelAuction</code>: يستخدم قفل تشاؤمي (<code>findByIdForUpdate</code>). يمنع البائع العادي من إلغاء مزاد به مزايدات فعلية (للـ <code>ADMIN</code> فقط)، يفك التأمينات عبر <code>releaseLosingDeposits</code>، ويبث تحديث WebSocket.</li>
+      <li><code>startAuction</code>: ينقل المزاد من <code>SCHEDULED</code> إلى <code>ACTIVE</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card sky">
+    <div class="card-title"><code>BidService.java</code> ★ أهم خدمة في المشروع</div>
+    <ol>
+      <li>يأخذ <strong>قفل موزع عبر Redisson</strong> بمفتاح <code>auction:lock:&lt;auctionId&gt;</code> لمنع الـ Race Conditions.</li>
+      <li>ينفّذ المنطق داخل <code>TransactionTemplate</code> لضمان الـ <strong>Commit قبل فك القفل وإرسال الإشعارات</strong>.</li>
+      <li>يتحقق من: حالة المزاد (<code>ACTIVE</code>)، الوقت، منع البائع من المزايدة على سلعته، منع صاحب أعلى عرض من المزايدة ضد نفسه، والحد الأدنى للزيادة.</li>
+      <li>إذا لم يكن للمزايد تأمين محجوز (<code>HELD</code>)، يحجزه تلقائياً عبر <code>walletService.holdDeposit(...)</code>.</li>
+      <li>يطبّق <strong>Anti-Sniping</strong>: لو الوقت المتبقي <code>&lt;= snipingWindowSeconds</code> يمدد <code>endTime</code> بـ <code>extensionSeconds</code>.</li>
+      <li>بعد الـ Commit يرسل إشعار <strong>Outbid</strong> للمزايد السابق ويبث التحديث اللحظي عبر <code>AuctionEventPublisher</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><code>WalletService.java</code></div>
+    <ul>
+      <li><code>topUp</code>: قفل تشاؤمي على المحفظة (<code>findByUserIdForUpdate</code>) وتسجيل حركة <code>TOPUP</code>.</li>
+      <li><code>holdDeposit</code>: <strong>Idempotent</strong> (إن كان محجوزاً بالفعل يرجعه)، ينقل المبلغ من <code>availableBalance</code> إلى <code>heldBalance</code> ويسجّل <code>HOLD</code>.</li>
+      <li><code>releaseDeposit</code> / <code>releaseLosingDeposits</code>: يفك حجز الخاسرين ويعيده للمتاح بحركة <code>UNHOLD</code>.</li>
+      <li><code>settle</code>: يقفل المزاد ثم يقفل محافظ الفائز والبائع <strong>بترتيب تصاعدي حسب <code>userId</code> لمنع الـ Deadlock</strong>. يحسب العمولة (<code>3%</code>)، يستهلك تأمين الفائز (<code>APPLIED</code>)، يخصم المتبقي (أو يحوّل لـ <code>PENDING_PAYMENT</code> لو الرصيد غير كافٍ)، يودع صافي الربح للبائع (<code>PAYOUT</code>)، يسجّل العمولة (<code>COMMISSION</code>)، يفك تأمين الخاسرين، ويحدّث الحالة إلى <code>COMPLETED</code> (أو <code>ENDED</code> لو بلا فائز).</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><code>AuctionSettlementService.java</code></div>
+    <ul>
+      <li>يغلف عملية التسوية بالكامل داخل <strong>Redisson Lock</strong> (<code>auction:lock:&lt;auctionId&gt;</code>).</li>
+      <li>يتجاهل المزادات <code>COMPLETED</code> أو <code>CANCELLED</code>، يثبّت الفائز من أعلى مزايدة، يستدعي <code>walletService.settle(auctionId)</code>، ويبث إشعار التسوية عبر <code>publishAuctionSettled</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><code>AuctionSchedulerService.java</code></div>
+    <ul>
+      <li><code>activateScheduledAuctions</code>: يعمل كل <code>5000ms</code> (5 ثوانٍ) لتفعيل المزادات <code>SCHEDULED</code> التي حان وقتها وبث إشعار الانطلاق.</li>
+      <li><code>settleExpiredAuctions</code>: يعمل كل <code>5000ms</code> للبحث عن المزادات <code>ACTIVE</code> المنتهية واستدعاء <code>auctionSettlementService.settleAuction(...)</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <div class="card-title">⚠️ ملاحظة أمنية مهمة في نسخة <code>safqa.app</code></div>
+    <p>
+      في <code>AuthService.register</code> يتم قبول <code>request.getRole()</code> مباشرة إذا لم يكن <code>null</code> (<code>.role(request.getRole() != null ? request.getRole() : Role.USER)</code>). يُنصح بتثبيته على <code>Role.USER</code> دائماً في التسجيل العام لمنع أي مستخدم من تسجيل نفسه كـ <code>ADMIN</code> (تم تلافي هذه النقطة بالفعل في نسخة <code>safqa/</code>).
+    </p>
+  </div>
+
+  <div class="footer-note">
+    منصة صفقة (Safqa) &bull; توثيق وشرح الـ APIs (security / controller / service) &bull; 2026
+  </div>
+
+</body>
+</html>
